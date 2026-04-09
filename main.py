@@ -42,13 +42,9 @@ def main() -> None:
         main()
 
 def is_safe_path(user_path):
-    # 1. Собираем полный путь
     full_path = os.path.join(ROOT_DIR, user_path)
-
-    # 2. Убираем ../ и делаем абсолютный
     full_path = os.path.abspath(full_path)
 
-    # 3. Проверка: путь внутри ROOT_DIR?
     if os.path.commonpath([ROOT_DIR, full_path]) == ROOT_DIR:
         return full_path
     else:
@@ -214,7 +210,7 @@ def file_rename():
 
     try:
         os.rename(safe, safe_new)
-        print(f"Файл переименован: {safe_old} → {safe_new}")
+        print(f"Файл переименован: {safe} → {safe_new}")
     except Exception as e:
         print("Ошибка:", e)
     main()
